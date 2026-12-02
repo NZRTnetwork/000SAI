@@ -6,95 +6,107 @@ Structure AI is an Environment - a structure methodology for AI agents, includes
 
 ## Crowned Model
 
-The SAI node essentials.
+```
+              /\
+       /\    /  \    /\
+  /\  /  \  /    \  /  \  /\
+ /  \/    \/      \/    \/  \
+|CPL  RPO  OBS  WOR  NCL  EXT  DOL|
+ \_______________________________/
+```
 
-![Crowned Model](CDM-IMG.png)
-
-| # | Code | Name | Type | Node |
-|---|------|------|------|------|
-| 1 | CPL | cPanel | PLA | Web-hosting platform |
-| 2 | RPO | Repositories | — | `RPO-SAI` → GitHub |
-| 3 | OBS | Obsidian | APP | Markdown notes app — the vault `VLT-SAI` |
-| 4 | WOR | WordPress | APP | CMS — public website, centre |
-| 5 | NCL | Nextcloud | APP | File storage and collaboration |
-| 6 | EXT | External / extras | — | FLA (Flarum) and extras |
-| 7 | DOL | Dolibarr | APP | ERP / CRM — tickets, tags |
+| #   | Code | Label        |     |
+| --- | ---- | ------------ | --- |
+| 1   | CPL  | cPanel       | PLA |
+| 2   | RPO  | Repositories | —   |
+| 3   | OBS  | Obsidian     | APP |
+| 4   | WOR  | WordPress    | APP |
+| 5   | NCL  | Nextcloud    | APP |
+| 6   | EXT  | External     | —   |
+| 7   | DOL  | Dolibarr     | APP |
 
 ## Triad
 
-Three roots.
+| Code | Label        | Root         |
+|------|--------------|--------------|
+| CBR  | Chamber      | `C:\CBR-SAI` |
+| VLT  | Vault        | `C:\VLT-SAI` |
+| RPO  | Repositories | `C:\RPO-SAI` |
 
-![Triad](TRI-IMG.png)
+## Structure
 
-| Code | Name | Root | Holds |
-|------|------|------|-------|
-| CBR | Chamber | `C:\CBR-SAI` | Concept files (`*-cpt.html`) and credentials |
-| VLT | Vault | `C:\VLT-SAI` | Knowledge — the Obsidian (OBS) vault |
-| RPO | Repositories | `C:\RPO-SAI` | Code — mirrored to GitHub |
+1. **System (SYS)**
+2. **Platforms (PLA)**
+   - cPanel (CPL)
+   - Windows (WIN)
+3. **Frameworks (FRA)**
+   - FAI
+   - TOGAF (TOG)
+   - Blockchain (BCH)
+   - Kubernetes (K8S)
 
-## Inside SAI
+### FAI folders
 
-An environment — each level lives inside the one above it:
+- **(a) Organization (ORG)**
+  - **(a1) Governance (GOV)**
+  - **(a2) Operations (OPS)**
+    - **Agents (AGT)**
+      - Integrations (ITG)
+      - Personas (PER)
+      - Skills (SKI)
+    - **Business Units (BUS)**
+  - **(a3) Wiki (WIK)**
+    - **Applications (APP)**
+    - **Knowledge Base (KBS)**
 
-1. **System (SYS)** — user device
-2. **Platforms (PLA)** — Windows (WIN) install and cPanel (CPL) web-hosting plan
-3. **Frameworks (FRA)** — FAI (the reference-code framework), TOGAF (TOG), Blockchain (BCH), Kubernetes (K8S)
+### FAI files
 
-### Framework AI (FAI)
-
-**Folders**
-
-- **Organization (ORG)**
-  - **Governance (GOV)**
-  - **Operations (OPS)** → Agents (AGT) — tasker agents, each with a distinct function → Integrations (ITG), Personas (PER) incl. each agent's Code Portfolio, Skills (SKI); Business Units (BUS)
-  - **Wiki (WIK)** → Applications (APP), Knowledge Bases (KBS)
-
-**Files**
-
-| File | Code | Contents |
-|------|------|----------|
-| `COD.md` | COD | App codes, app objects, object types |
-| `CTF.md` | CTF | Categories, tags, fields |
-| `SPF.md` | SPF | Strings, patterns, flows |
+| File     | Code | Contents                             |
+| -------- | ---- | ------------------------------------ |
+| `cod.md` | COD  | App Codes, App Objects, Object Types |
+| `ctf.md` | CTF  | Categories, Tags, Fields             |
+| `spf.md` | SPF  | Strings, Patterns, Flows             |
 
 ## Conventions
 
-- **Folders:** bare 3-letter uppercase code (e.g. `DOL`)
-- **SMY file:** each level holds one summary (SMY) file named after its lowercase code (e.g. `win.md` under `WIN`)
-- **Code chain:** `apc-aoc-otc` = App Code · App Object Code · Object Type Code → `DOL-TIC-RPT` = Dolibarr · Ticket · Reporting
-- **Frontmatter:** `rfc` · `apc` · `aoc` · `otc` = Reference Code · App Code · App Object Code · Object Type Code
+| Field       | Pattern                                                                                        | Example                                       |
+| ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Folder      | `XXX`                                                                                          | `DOL`                                         |
+| SMY file    | one `xxx.md` per level                                                                         | `win.md` under `WIN`                          |
+| Code chain  | `apc-aoc-otc` = App Code · App Object Code · Object Type Code                                  | `DOL-TIC-RPT` = Dolibarr · Ticket · Reporting |
+| Frontmatter | `rfc` · `apc` · `aoc` · `otc` = Reference Code · App Code · App Object Code · Object Type Code | FCS (FAI Code Set)                            |
 
 ## Repository layout
 
 ```
 000SAI/
-├── SAI.md                          Vault root — methodology overview
+├── sai.md                          SAI SMY file
 ├── SAI-IMG.png                     The SAI environment image
 ├── CDM-IMG.png                     Crowned Model image
 ├── TRI-IMG.png                     Triad image
-└── SYS/                            System (user device)
+└── SYS/                            System
     └── PLA/                        Platforms
-        ├── CPL/                    cPanel (web hosting)
-        └── WIN/                    Windows (local machine)
+        ├── CPL/                    cPanel
+        └── WIN/                    Windows
             └── FRA/                Frameworks
                 ├── BCH/            Blockchain
-                ├── FAI/            Framework AI (reference-code framework)
-                │   ├── COD.md      Code reference
-                │   ├── CTF.md      Categories, tags & fields
-                │   ├── SPF.md      Strings, patterns & flows
+                ├── FAI/            Framework AI
+                │   ├── cod.md      App Codes, App Objects, Object Types
+                │   ├── ctf.md      Categories, Tags, Fields
+                │   ├── spf.md      Strings, Patterns, Flows
                 │   └── ORG/                Organization
                 │       ├── GOV/            Governance
                 │       ├── OPS/            Operations
                 │       │   ├── AGT/        Agents
                 │       │   │   ├── ITG/    Integrations
-                │       │   │   ├── PER/    Personas (incl. Code Portfolios)
+                │       │   │   ├── PER/    Personas
                 │       │   │   └── SKI/    Skills
                 │       │   └── BUS/        Business Units
                 │       └── WIK/            Wiki
                 │           ├── APP/        Applications
-                │           └── KBS/        Knowledge Bases
+                │           └── KBS/        Knowledge Base
                 ├── K8S/                    Kubernetes
-                └── TOG/                    TOGAF (enterprise architecture)
+                └── TOG/                    TOGAF
 ```
 
 ---
