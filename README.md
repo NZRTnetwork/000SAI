@@ -6,6 +6,8 @@ Structure AI is an Environment - a structure methodology for AI agents, includes
 
 ## Crowned Model
 
+![Crowned Model](CDM-IMG.png)
+
 ```
               /\
        /\    /  \    /\
@@ -26,6 +28,8 @@ Structure AI is an Environment - a structure methodology for AI agents, includes
 | 7   | DOL  | Dolibarr     | APP |
 
 ## Triad
+
+![Triad](TRI-IMG.png)
 
 | Code | Label        | Root         |
 |------|--------------|--------------|

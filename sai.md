@@ -11,6 +11,8 @@ labels:
 
 ## Crowned Model
 
+![[CDM-IMG.png]]
+
 ```
               /\
        /\    /  \    /\
@@ -31,6 +33,8 @@ labels:
 | 7   | DOL  | Dolibarr     | APP |
 
 ## Triad
+
+![[TRI-IMG.png]]
 
 | Code | Label        | Root         |
 |------|--------------|--------------|
