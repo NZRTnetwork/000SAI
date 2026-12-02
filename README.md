@@ -8,15 +8,6 @@ Structure AI is an Environment - a structure methodology for AI agents, includes
 
 ![Crowned Model](CDM-IMG.png)
 
-```
-              /\
-       /\    /  \    /\
-  /\  /  \  /    \  /  \  /\
- /  \/    \/      \/    \/  \
-|CPL  RPO  OBS  WOR  NCL  EXT  DOL|
- \_______________________________/
-```
-
 | #   | Code | Label        |     |
 | --- | ---- | ------------ | --- |
 | 1   | CPL  | cPanel       | PLA |
