@@ -1,82 +1,87 @@
 ---
-tags:
-  - reference
-  - meta
-  - taxonomy
-  - SAI
-  - VLT
-aliases:
-  - Structure AI
-  - SAI
-role: admin
-created: 2026-04-01
-status: active
-type: reference
+rfc: SAI
+apc:
+aoc:
+otc: REF
+labels:
+  - System
 ---
 
 # Structure AI (SAI)
 
-Structure AI is a structure methodology for AI agents, includes the Crowned Model and Framework AI (FAI). The SAI folder is an Obsidian (OBS) vault (VLT) — folders use bare `XXX` code naming.
-
-Each level holds a single summary (SMY) file named after its lowercase code (e.g. `win.md` under WIN) — a condensed reference of what is actually used/configured for that node, not general product documentation.
-
 ## Crowned Model
 
-The SAI node essentials.
+```
+              /\
+       /\    /  \    /\
+  /\  /  \  /    \  /  \  /\
+ /  \/    \/      \/    \/  \
+|CPL  RPO  OBS  WOR  NCL  EXT  DOL|
+ \_______________________________/
+```
 
-![[CDM-IMG.png]]
-
-| # | Code | Name | Type | Node |
-|---|------|------|------|------|
-| 1 | CPL | cPanel | PLA | Web-hosting platform |
-| 2 | RPO | Repositories | — | `RPO-SAI` → GitHub |
-| 3 | OBS | Obsidian | APP | Markdown notes app — the vault `VLT-SAI` |
-| 4 | WOR | WordPress | APP | CMS — public website, centre |
-| 5 | NCL | Nextcloud | APP | File storage and collaboration |
-| 6 | EXT | External / extras | — | FLA (Flarum) and extras |
-| 7 | DOL | Dolibarr | APP | ERP / CRM — tickets, tags |
+| #   | Code | Label        |     |
+| --- | ---- | ------------ | --- |
+| 1   | CPL  | cPanel       | PLA |
+| 2   | RPO  | Repositories | —   |
+| 3   | OBS  | Obsidian     | APP |
+| 4   | WOR  | WordPress    | APP |
+| 5   | NCL  | Nextcloud    | APP |
+| 6   | EXT  | External     | —   |
+| 7   | DOL  | Dolibarr     | APP |
 
 ## Triad
 
-Three roots.
-
-![[TRI-IMG.png]]
-
-| Code | Name | Root | Holds |
-|------|------|------|-------|
-| CBR | Chamber | `C:\CBR-SAI` | Concept files (`*-cpt.html`) and credentials |
-| VLT | Vault | `C:\VLT-SAI` | Knowledge — the Obsidian (OBS) vault |
-| RPO | Repositories | `C:\RPO-SAI` | Code — mirrored to GitHub |
+| Code | Label        | Root         |
+|------|--------------|--------------|
+| CBR  | Chamber      | `C:\CBR-SAI` |
+| VLT  | Vault        | `C:\VLT-SAI` |
+| RPO  | Repositories | `C:\RPO-SAI` |
 
 ## Structure
 
-An environment — each level lives inside the one above it.
-
-1. **System (SYS)** — user device
+1. **System (SYS)**
 2. **Platforms (PLA)**
-   - cPanel (CPL) — web-hosting plan
-   - Windows (WIN) — local machine
-3. **Frameworks (FRA)** — installed under Windows (WIN)
-   - FAI — reference-code framework (part of SAI)
-   - TOGAF (TOG) — enterprise architecture
-   - Blockchain (BCH), Kubernetes (K8S)
+   - cPanel (CPL)
+   - Windows (WIN)
+3. **Frameworks (FRA)**
+   - FAI
+   - TOGAF (TOG)
+   - Blockchain (BCH)
+   - Kubernetes (K8S)
 
 ### FAI folders
 
 - **(a) Organization (ORG)**
   - **(a1) Governance (GOV)**
   - **(a2) Operations (OPS)**
-    - **(a2a) Agents (AGT)** — tasker agents, each with a distinct function — Integrations (ITG), Personas (PER) incl. each agent's Code Portfolio, Skills (SKI)
-    - **(a2b) Business Units (BUS)**
+    - **Agents (AGT\VLT-AGT)**
+      - Integrations (ITG)
+      - Personas (PER)
+      - Skills (SKI)
+    - **Business Units (BUS)**
   - **(a3) Wiki (WIK)**
-    - **(a3a) Applications (APP)** — each holds a single summary file
-    - **(a3b) Knowledge Bases (KBS)**
+    - **Applications (APP\VLT-APP)**
+    - **Knowledge Base (KBS)**
 
 ### FAI files
 
-- **(1) COD** — App Codes, App Objects, Object Types — [[COD]]
-- **(2) CTF** — Categories, Tags, Fields — [[CTF]]
-- **(3) SPF** — Strings, Patterns, Flows — [[SPF]]
+| File     | Code | Contents                                   |
+| -------- | ---- | ------------------------------------------ |
+| `cod.md` | COD  | App Codes, App Objects, Object Types       |
+| `ctf.md` | CTF  | Categories, Tags, Fields                   |
+| `spf.md` | SPF  | Strings, Patterns, Flows                   |
+
+
+
+## Conventions
+
+| Field       | Pattern                                                                                        | Example                                       |
+| ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Folder      | `XXX`                                                                                          | `DOL`                                         |
+| SMY file    | one `xxx.md` per level                                                                         | `win.md` under `WIN`                          |
+| Code chain  | `apc-aoc-otc` = App Code · App Object Code · Object Type Code                                  | `DOL-TIC-RPT` = Dolibarr · Ticket · Reporting |
+| Frontmatter | `rfc` · `apc` · `aoc` · `otc` = Reference Code · App Code · App Object Code · Object Type Code | FCS (FAI Code Set)                            |
 
 ---
 
