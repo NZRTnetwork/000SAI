@@ -67,7 +67,6 @@ Structure AI is an Environment - a structure methodology for AI agents, includes
 | Field       | Pattern                                                                                        | Example                                       |
 | ----------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Folder      | `XXX`                                                                                          | `DOL`                                         |
-| SMY file    | one `xxx.md` per level                                                                         | `win.md` under `WIN`                          |
 | Code chain  | `apc-aoc-otc` = App Code · App Object Code · Object Type Code                                  | `DOL-TIC-RPT` = Dolibarr · Ticket · Reporting |
 | Frontmatter | `rfc` · `apc` · `aoc` · `otc` = Reference Code · App Code · App Object Code · Object Type Code | FCS (FAI Code Set)                            |
 
