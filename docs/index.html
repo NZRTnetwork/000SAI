@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure AI (SAI)</title>
+<meta name="description" content="Structure AI (000SAI) Environment — structure methodology for AI agents: Crowned Model, Triad and Framework AI (FAI).">
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1b1f24; --muted:#5b6570;
+    --line:#e3e7ec; --accent:#2f6fed; --accent-ink:#ffffff;
+    --chip-bg:#e7f0fe; --chip-ink:#22508f; --hero:#eef3fd;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#14171b; --panel:#1c2127; --ink:#e7ebf0; --muted:#9aa4b0;
+      --line:#2a313a; --accent:#6ea0ff; --accent-ink:#0d1117;
+      --chip-bg:#16294a; --chip-ink:#a9c6ff; --hero:#18202b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16.5px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:13.5px;
+    background:rgba(125,125,125,.12);padding:.05rem .35rem;border-radius:5px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+  .brand{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .brand span{color:var(--accent)}
+  nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+  nav a{padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14.5px;white-space:nowrap}
+  nav a:hover,nav a.active{background:var(--chip-bg);color:var(--chip-ink)}
+  .btn{display:inline-block;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+  .btn-p{background:var(--accent);color:var(--accent-ink)}
+  .btn-s{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+
+  /* hero */
+  .hero{background:var(--hero);border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .hero h1{font-size:44px;line-height:1.1;margin:0 0 14px}
+  .hero p{font-size:18px;color:var(--muted);margin:0 0 24px}
+  .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .hero img{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+
+  /* sections */
+  section{padding:56px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+  section:nth-of-type(even){background:var(--panel)}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-weight:700;font-size:13px;
+    color:var(--chip-ink);background:var(--chip-bg);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  h2{font-size:30px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 26px;max-width:720px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+  .split img{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+  h3{font-size:17px;margin:0 0 8px}
+
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  section:nth-of-type(even) .card{background:var(--bg)}
+  .card .code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-weight:800;font-size:15px;color:var(--accent)}
+  .card ul,.card ol{margin:8px 0 0;padding-left:1.2rem;font-size:15px}
+  .card li{margin:.25rem 0}
+
+  /* SIP steps */
+  .note{border-left:4px solid var(--accent);background:var(--chip-bg);color:var(--chip-ink);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 26px;font-weight:600}
+  .steps{counter-reset:lvl;display:grid;gap:16px}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  section:nth-of-type(even) .step{background:var(--bg)}
+  .step .num{width:48px;height:48px;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .step h3{display:flex;gap:10px;align-items:baseline}
+  .step h3 small{color:var(--muted);font-weight:500;font-size:14px}
+  .step h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 4px}
+  .step ol{margin:4px 0 0;padding-left:1.25rem;font-size:15px}
+  .step li{margin:.25rem 0}
+
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font:13.5px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;margin:0}
+
+  footer{padding:32px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .hero .wrap,.split{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+    header .btn{display:none}
+    .step{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Structure <span>AI</span></a>
+    <nav>
+      <a href="#crowned">Crowned Model</a>
+      <a href="#triad">Triad</a>
+      <a href="#structure">Structure</a>
+      <a href="#fai">FAI</a>
+      <a href="#conventions">Conventions</a>
+      <a href="#sip">Install (SIP)</a>
+    </nav>
+    <a class="btn btn-s" href="https://github.com/NZRTnetwork/000SAI">GHB</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">000SAI</span>
+      <h1>Structure AI (SAI)</h1>
+      <p>Structure methodology for AI agents: the Crowned Model, the Triad and Framework AI (FAI).</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#sip">Install SAI</a>
+        <a class="btn btn-s" href="https://github.com/NZRTnetwork/000SAI">View on GHB</a>
+      </div>
+    </div>
+    <img src="IMG/SAI-IMG.png" alt="SAI environment">
+  </div>
+</div>
+
+<main>
+
+<section id="crowned">
+  <div class="wrap">
+    <span class="eyebrow">CDM</span>
+    <h2>Crowned Model</h2>
+    <div class="split">
+      <img src="IMG/CDM.png" alt="Crowned Model">
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>#</th><th>Code</th><th>Label</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>CPL</strong></td><td>cPanel</td><td>PLA</td></tr>
+            <tr><td>2</td><td><strong>RPO</strong></td><td>Repositories</td><td>—</td></tr>
+            <tr><td>3</td><td><strong>OBS</strong></td><td>Obsidian</td><td>APP</td></tr>
+            <tr><td>4</td><td><strong>WOR</strong></td><td>WordPress</td><td>APP</td></tr>
+            <tr><td>5</td><td><strong>NCL</strong></td><td>Nextcloud</td><td>APP</td></tr>
+            <tr><td>6</td><td><strong>EXT</strong></td><td>External</td><td>—</td></tr>
+            <tr><td>7</td><td><strong>DOL</strong></td><td>Dolibarr</td><td>APP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="triad">
+  <div class="wrap">
+    <span class="eyebrow">TRI</span>
+    <h2>Triad</h2>
+    <div class="split">
+      <div class="cards" style="grid-template-columns:1fr">
+        <div class="card"><div class="code">CBR — Chamber</div><code>C:\CBR-SAI</code> · concept files and credentials</div>
+        <div class="card"><div class="code">VLT — Vault</div><code>C:\VLT-SAI</code> · OBS → NCL sync</div>
+        <div class="card"><div class="code">RPO — Repositories</div><code>C:\RPO-SAI</code> · code, pushed to GHB</div>
+      </div>
+      <img src="IMG/TRI.png" alt="Triad">
+    </div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="wrap">
+    <span class="eyebrow">SYS</span>
+    <h2>Structure</h2>
+    <div class="cards">
+      <div class="card"><div class="code">1 · SYS</div>System</div>
+      <div class="card"><div class="code">2 · PLA</div>Platforms<ul><li>cPanel (CPL)</li><li>Windows (WIN)</li></ul></div>
+      <div class="card"><div class="code">3 · FRA</div>Frameworks<ul><li>FAI</li><li>TOGAF (TOG)</li><li>Blockchain (BCH)</li><li>Kubernetes (K8S)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="fai">
+  <div class="wrap">
+    <span class="eyebrow">FAI</span>
+    <h2>Framework AI</h2>
+    <p class="lead">The org lives in <code>FAI\ORG</code>.</p>
+    <div class="cards">
+      <div class="card"><div class="code">GOV</div>Governance</div>
+      <div class="card"><div class="code">OPS</div>Operations<ul><li>AGT — Agents: ITG, PER, SKI</li><li>BUS — Business Units</li></ul></div>
+      <div class="card"><div class="code">WIK</div>Wiki<ul><li>APP — Applications</li><li>KBS — Knowledge Base</li></ul></div>
+    </div>
+    <h3 style="margin-top:28px">3 Main Files</h3>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>File</th><th>Code</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>cod.md</code></td><td>COD</td><td>App Codes, App Objects, Object Types</td></tr>
+          <tr><td><code>ctf.md</code></td><td>CTF</td><td>Categories, Tags, Fields</td></tr>
+          <tr><td><code>spf.md</code></td><td>SPF</td><td>Strings, Patterns, Flows</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="conventions">
+  <div class="wrap">
+    <span class="eyebrow">COD</span>
+    <h2>Conventions</h2>
+    <div class="tblwrap" style="margin-bottom:24px">
+      <table>
+        <thead><tr><th>Field</th><th>Pattern</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Folder</td><td><code>XXX</code></td><td><code>DOL</code></td></tr>
+          <tr><td>Code chain</td><td><code>apc-aoc-otc</code> = App Code · App Object Code · Object Type Code</td><td><code>DOL-TIC-RPT</code></td></tr>
+          <tr><td>Frontmatter</td><td><code>rfc</code> · <code>apc</code> · <code>aoc</code> · <code>otc</code></td><td>FCS (FAI Code Set)</td></tr>
+        </tbody>
+      </table>
+    </div>
+<pre>000SAI/
+├── sai.md
+└── SYS/
+    └── PLA/
+        ├── CPL/
+        └── WIN/
+            └── FRA/
+                ├── BCH/
+                ├── FAI/
+                │   ├── cod.md · ctf.md · spf.md
+                │   └── ORG/
+                │       ├── GOV/
+                │       ├── OPS/  AGT (ITG · PER · SKI) · BUS
+                │       └── WIK/  APP · KBS
+                ├── K8S/
+                └── TOG/</pre>
+  </div>
+</section>
+
+<section id="sip">
+  <div class="wrap">
+    <span class="eyebrow">SIP</span>
+    <h2>SAI Installation Package</h2>
+    <p class="lead">Install SAI level by level.</p>
+    <div class="note">WBH, GHB and LLM are third parties — connected at their level, never installed.</div>
+
+    <div class="steps">
+      <div class="step"><div class="num">0</div><div>
+        <h3>Prerequisites</h3>
+        <ol><li><strong>SYS</strong> — device</li><li><strong>PLA</strong> — WIN installed</li><li><strong>WBH</strong> — cPanel plan</li><li><strong>GHB</strong> — account</li><li><strong>LLM</strong> — account</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">1</div><div>
+        <h3>SYS <small>System</small></h3>
+        <ol><li>Device (step 0).</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">2</div><div>
+        <h3>PLA <small>Platforms</small></h3>
+        <h4>WIN</h4>
+        <ol><li>Install GIT, gh, Python, OpenSSH, OBS, NCL desktop.</li><li>Connect LLM.</li><li>Add <code>win.md</code> under <code>SYS\PLA\WIN</code>.</li></ol>
+        <h4>TRI</h4>
+        <ol><li>Clone 000SAI → <code>C:\VLT-SAI</code>; open in OBS.</li><li>Create <code>C:\RPO-SAI</code>; mirror the <code>SYS\PLA</code> tree; add <code>rpo.md</code>.</li><li>Connect GHB → RPO — <code>gh auth login</code>.</li><li>Create <code>C:\CBR-SAI</code>.</li></ol>
+        <h4>CPL</h4>
+        <ol><li>Connect WBH — cPanel plan.</li><li>Add the SSH key for CPL shell.</li><li>Add <code>cpl.md</code> under <code>SYS\PLA\CPL</code>; create <code>SYS\PLA\CPL\RPO-cpl</code>.</li><li>Install WOR.</li><li>Install NCL; desktop sync <code>C:\VLT-SAI</code> from root.</li><li>Install EXT — optional: FLA (Flarum).</li><li>Install DOL.</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">3</div><div>
+        <h3>FRA <small>Frameworks</small></h3>
+        <ol><li>Confirm <code>SYS\PLA\WIN\FRA</code> holds FAI, TOG, BCH, K8S.</li><li>Add <code>tog.md</code>, <code>bch.md</code>, <code>k8s.md</code> to each node.</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">4</div><div>
+        <h3>FAI <small>Framework AI</small></h3>
+        <ol><li>Confirm <code>cod.md</code>, <code>ctf.md</code>, <code>spf.md</code> and ORG under <code>FRA\FAI</code>.</li><li>Add the org's ref codes to <code>cod.md</code>.</li><li>Load <code>cod.md</code> into DOL as ticket categories (type 12).</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">5</div><div>
+        <h3>ORG <small>Organization</small></h3>
+        <ol><li>Create <code>FAI\ORG</code>.</li><li>Create GOV, OPS, WIK in it.</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">6</div><div>
+        <h3>OPS <small>Operations</small></h3>
+        <h4>AGT</h4>
+        <ol><li>Create <code>OPS\AGT\VLT-AGT</code> — ITG, PER, SKI — and <code>OPS\AGT\RPO-AGT</code>.</li><li>Add <code>agt.md</code>.</li></ol>
+        <h4>BUS</h4>
+        <ol><li>Create <code>OPS\BUS</code> — one node per business unit.</li></ol>
+      </div></div>
+
+      <div class="step"><div class="num">7</div><div>
+        <h3>WIK <small>Wiki</small></h3>
+        <h4>APP</h4>
+        <ol><li>Create <code>WIK\APP\VLT-APP</code> and <code>WIK\APP\RPO-APP</code>.</li><li>Add one SMY file per app — <code>wor.md</code>, <code>ncl.md</code>, <code>fla.md</code>, <code>dol.md</code>.</li></ol>
+        <h4>KBS</h4>
+        <ol><li>Create <code>WIK\KBS</code>.</li></ol>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Structure AI (000SAI) · created and maintained by Nathan Livingstone</span>
+    <span><a href="https://github.com/NZRTnetwork/000SAI">GHB</a> · <a href="https://nzrtnetwork.com/000fai/">nzrtnetwork.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links={};
+  document.querySelectorAll('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var cur=null;
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        if(cur) cur.classList.remove('active');
+        cur=links[e.target.id]||null;
+        if(cur) cur.classList.add('active');
+      }
+    });
+  },{rootMargin:'-60px 0px -70% 0px',threshold:0});
+  document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+})();
+</script>
+</body>
+</html>

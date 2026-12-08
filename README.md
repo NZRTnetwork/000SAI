@@ -2,6 +2,8 @@
 
 Structure AI is an Environment - a structure methodology for AI agents, includes the **Crowned Model** and **Framework AI (FAI)**. This repository is an [Obsidian](https://obsidian.md) vault that defines the reference-code taxonomy and folder structure from which the operational vault is derived.
 
+**GHB page:** [nzrtnetwork.github.io/000SAI](https://nzrtnetwork.github.io/000SAI/)
+
 ![SAI](SAI-IMG.png)
 
 ## Crowned Model
